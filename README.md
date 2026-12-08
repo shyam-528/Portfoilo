@@ -2,6 +2,8 @@
 
 A 3D interactive portfolio built with React 18, TypeScript, Three.js, Tailwind CSS and Framer Motion.
 
+**Live demo:** [shyam-528.github.io/Portfoilo](https://shyam-528.github.io/Portfoilo/)
+
 Based on the open-source [reactjs18-3d-portfolio](https://github.com/ladunjexa/reactjs18-3d-portfolio) template by ladunjexa (MIT licensed).
 
 ## Highlights
