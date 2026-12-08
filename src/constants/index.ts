@@ -1,0 +1,306 @@
+import type {
+  TNavLink,
+  TService,
+  TTechnology,
+  TExperience,
+  TProject,
+} from "../types";
+
+import {
+  web,
+  creator,
+  backend,
+  generativeAi,
+  b2b,
+  javascript,
+  typescript,
+  html,
+  css,
+  git,
+  docker,
+  java,
+  python,
+  sql,
+  c,
+  mysql,
+  mongodb,
+  linux,
+  flask,
+  aiChatbot,
+  jarvis,
+  weather,
+  finance,
+  todo,
+  learnings,
+} from "../assets";
+
+export const navLinks: TNavLink[] = [
+  {
+    id: "about",
+    title: "About",
+  },
+  {
+    id: "education",
+    title: "Education",
+  },
+  {
+    id: "projects",
+    title: "Projects",
+  },
+  {
+    id: "contact",
+    title: "Contact",
+  },
+];
+
+const services: TService[] = [
+  {
+    title: "Full-Stack Developer",
+    icon: web,
+  },
+  {
+    title: "AI & ML Enthusiast",
+    icon: creator,
+  },
+  {
+    title: "Backend Developer",
+    icon: backend,
+  },
+  {
+    title: "Generative AI Developer",
+    icon: generativeAi,
+  },
+  {
+    title: "B2B Solutions Developer",
+    icon: b2b,
+  },
+];
+
+const technologies: TTechnology[] = [
+  {
+    name: "Java",
+    icon: java,
+  },
+  {
+    name: "Python",
+    icon: python,
+  },
+  {
+    name: "SQL",
+    icon: sql,
+  },
+  {
+    name: "C",
+    icon: c,
+  },
+  {
+    name: "MySQL",
+    icon: mysql,
+  },
+  {
+    name: "MongoDB",
+    icon: mongodb,
+  },
+  {
+    name: "Linux",
+    icon: linux,
+  },
+  {
+    name: "Flask",
+    icon: flask,
+  },
+  {
+    name: "JavaScript",
+    icon: javascript,
+  },
+  {
+    name: "TypeScript",
+    icon: typescript,
+  },
+  {
+    name: "HTML 5",
+    icon: html,
+  },
+  {
+    name: "CSS 3",
+    icon: css,
+  },
+  {
+    name: "Docker",
+    icon: docker,
+  },
+  {
+    name: "Git",
+    icon: git,
+  },
+];
+
+const experiences: TExperience[] = [
+  {
+    title: "B.Tech Computer Science",
+    companyName: "SRM IST, KTR",
+    icon: web,
+    iconBg: "#383E56",
+    date: "Present",
+    points: [
+      "Studying core computer science subjects: data structures, algorithms, OOP and databases.",
+      "Exploring AI / machine learning and full-stack development through personal projects.",
+      "Open to internships and collaboration on AI-powered applications.",
+    ],
+  },
+  {
+    title: "AI & ML Explorer",
+    companyName: "Personal Projects",
+    icon: creator,
+    iconBg: "#E6DEDD",
+    date: "Present",
+    points: [
+      "Built an AI-powered chatbot with Python, Flask, the Gemini API and Docker.",
+      "Working on JARVIS, a personal AI co-worker written in Python.",
+      "Interested in automation frameworks and context-aware conversational workflows.",
+    ],
+  },
+  {
+    title: "Self-Taught Developer",
+    companyName: "Learning in public",
+    icon: backend,
+    iconBg: "#383E56",
+    date: "Present",
+    points: [
+      "Practising DSA in Java and sharing 45+ programs in my learnings repository.",
+      "Building web apps with JavaScript, TypeScript, HTML and CSS.",
+      "Currently learning REST APIs and Docker.",
+    ],
+  },
+];
+
+const projects: TProject[] = [
+  {
+    name: "AI-Powered Chatbot",
+    description:
+      "End-to-end AI chatbot with session memory, a responsive chat UI, REST API and Docker deployment.",
+    tags: [
+      {
+        name: "python",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "flask",
+        color: "green-text-gradient",
+      },
+      {
+        name: "gemini",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: aiChatbot,
+    sourceCodeLink: "https://github.com/shyam-528/AI-Powered-Chatbot",
+  },
+  {
+    name: "JARVIS",
+    description:
+      "A personal AI co-worker: an assistant that helps with everyday tasks through natural conversation.",
+    tags: [
+      {
+        name: "python",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "ai",
+        color: "green-text-gradient",
+      },
+      {
+        name: "automation",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: jarvis,
+    sourceCodeLink: "https://github.com/shyam-528/JARVIS",
+  },
+  {
+    name: "Weather Dashboard",
+    description:
+      "Interactive weather dashboard with live weather data, multi-day forecasts, city search, geolocation and dynamic icons.",
+    tags: [
+      {
+        name: "typescript",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "restapi",
+        color: "green-text-gradient",
+      },
+      {
+        name: "geolocation",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: weather,
+    sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
+  },
+  {
+    name: "Personal Finance Tracker",
+    description:
+      "Web app to track daily income and expenses, set category budgets and visualize spending patterns with interactive charts.",
+    tags: [
+      {
+        name: "javascript",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "charts",
+        color: "green-text-gradient",
+      },
+      {
+        name: "budgets",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: finance,
+    sourceCodeLink: "https://github.com/shyam-528/Personal-Finance-Tracker",
+  },
+  {
+    name: "To-Do List App",
+    description:
+      "Responsive task manager with filters, priorities, due dates, dark mode, drag-and-drop and localStorage persistence.",
+    tags: [
+      {
+        name: "html",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "css",
+        color: "green-text-gradient",
+      },
+      {
+        name: "javascript",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: todo,
+    sourceCodeLink: "https://github.com/shyam-528/to-do-list-app",
+  },
+  {
+    name: "Learnings",
+    description:
+      "My college coding journey: 45+ Java programs organized across basic, intermediate and advanced branches.",
+    tags: [
+      {
+        name: "java",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "dsa",
+        color: "green-text-gradient",
+      },
+      {
+        name: "oop",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: learnings,
+    sourceCodeLink: "https://github.com/shyam-528/learnings",
+  },
+];
+
+export { services, technologies, experiences, projects };

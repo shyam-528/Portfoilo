@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f89820" />
+      <stop offset="1" stop-color="#E76F00" />
+    </linearGradient>
+  </defs>
+  <path d="M300 96c0 26-44 34-44 58 0 10 6 18 6 18s-18-7-18-24c0-30 34-38 34-54 0-8-6-14-6-14s28 3 28 16z" fill="#E76F00" opacity="0.85" />
+  <path d="M322 148c0 24-40 32-40 54 0 9 5 16 5 16s-16-6-16-22c0-27 31-35 31-50 0-7-6-12-6-12s26 3 26 14z" fill="#E76F00" opacity="0.55" />
+  <path d="M176 232h154v56a50 50 0 0 1-50 50h-54a50 50 0 0 1-50-50z" fill="url(#cup)" />
+  <path d="M330 252h16a40 40 0 0 1 0 80h-16v-22h16a18 18 0 0 0 0-36h-16z" fill="url(#cup)" />
+  <path d="M150 340h206v10a16 16 0 0 1-16 16H166a16 16 0 0 1-16-16z" fill="url(#cup)" opacity="0.85" />
+  <path d="M128 372h250a8 8 0 0 1 0 16H128a8 8 0 0 1 0-16z" fill="url(#cup)" opacity="0.6" />
+</svg>
