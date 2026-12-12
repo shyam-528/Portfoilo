@@ -196,7 +196,7 @@ const projects: TProject[] = [
     ],
     image: aiChatbot,
     sourceCodeLink: "https://github.com/shyam-528/AI-Powered-Chatbot",
-    demo: { url: "https://shyam-ai-chatbot.vercel.app/", label: "Live" },
+    projectLink: { url: "https://shyam-ai-chatbot.vercel.app/", label: "Live" },
   },
   {
     name: "JARVIS",
@@ -218,7 +218,7 @@ const projects: TProject[] = [
     ],
     image: jarvis,
     sourceCodeLink: "https://github.com/shyam-528/JARVIS",
-    demo: { url: "https://jarvis-beta-woad.vercel.app/", label: "Live" },
+    projectLink: { url: "https://jarvis-beta-woad.vercel.app/", label: "Live" },
   },
   {
     name: "Weather Dashboard",
@@ -240,7 +240,7 @@ const projects: TProject[] = [
     ],
     image: weather,
     sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
-    demo: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live" },
+    projectLink: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live" },
   },
   {
     name: "Daily Expense Tracker",
@@ -254,7 +254,7 @@ const projects: TProject[] = [
     image: dailyExpenseTracker,
     imageFit: "contain",
     sourceCodeLink: "https://github.com/shyam-528/Daily-Expense-Tracker",
-    demo: { url: "https://shyam-daily-expense-tracker.vercel.app/", label: "Preview" },
+    projectLink: { url: "https://shyam-daily-expense-tracker.vercel.app/", label: "Preview" },
   },
   {
     name: "Personal Finance Tracker",
@@ -318,6 +318,30 @@ const projects: TProject[] = [
     ],
     image: learnings,
     sourceCodeLink: "https://github.com/shyam-528/learnings",
+  },
+  {
+    name: "BladeBook",
+    description:
+      "A barber shop storefront and booking system with a PostgreSQL constraint that prevents overlapping appointments.",
+    tags: [
+      { name: "nextjs", color: "blue-text-gradient" },
+      { name: "typescript", color: "green-text-gradient" },
+      { name: "supabase", color: "pink-text-gradient" },
+    ],
+    sourceCodeLink: "https://github.com/shyam-528/BladeBook",
+    projectLink: { label: "In Development" },
+  },
+  {
+    name: "AdmitIQ",
+    description:
+      "College admissions backend for Indian students, with college search, admissions data imports, and admin review.",
+    tags: [
+      { name: "fastapi", color: "blue-text-gradient" },
+      { name: "postgresql", color: "green-text-gradient" },
+      { name: "nextjs", color: "pink-text-gradient" },
+    ],
+    sourceCodeLink: "https://github.com/shyam-528/AdmitIQ1",
+    projectLink: { label: "In Development" },
   },
 ];
 

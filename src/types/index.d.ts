@@ -17,12 +17,14 @@ export type TProject = {
     name: string;
     color: string;
   }[];
-  image: string;
+  image?: string;
   imageFit?: "contain";
   sourceCodeLink: string;
-  demo?: {
-    url: string;
+  projectLink?: {
     label: "Live" | "Preview";
+    url: string;
+  } | {
+    label: "In Development";
   };
 } & Required<Pick<TCommonProps, "name">>;
 

@@ -17,7 +17,7 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
   image,
   imageFit,
   sourceCodeLink,
-  demo,
+  projectLink,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -29,30 +29,32 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
         glareColor="#aaa6c3"
       >
         <div className="bg-tertiary w-full rounded-2xl p-5 sm:w-[300px]">
-          <div className="relative h-[230px] w-full">
-            <img
-              src={image}
-              alt={name}
-              loading="lazy"
-              className={`h-full w-full rounded-2xl ${
-                imageFit === "contain"
-                  ? "bg-primary p-14 object-contain"
-                  : "object-cover"
-              }`}
-            />
-            <div className="card-img_hover absolute inset-0 m-3 flex justify-end">
-              <div
-                onClick={() => window.open(sourceCodeLink, "_blank")}
-                className="black-gradient flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
-              >
-                <img
-                  src={github}
-                  alt="github"
-                  className="h-1/2 w-1/2 object-contain"
-                />
+          {image && (
+            <div className="relative h-[230px] w-full">
+              <img
+                src={image}
+                alt={name}
+                loading="lazy"
+                className={`h-full w-full rounded-2xl ${
+                  imageFit === "contain"
+                    ? "bg-primary p-14 object-contain"
+                    : "object-cover"
+                }`}
+              />
+              <div className="card-img_hover absolute inset-0 m-3 flex justify-end">
+                <div
+                  onClick={() => window.open(sourceCodeLink, "_blank")}
+                  className="black-gradient flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
+                >
+                  <img
+                    src={github}
+                    alt="github"
+                    className="h-1/2 w-1/2 object-contain"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          )}
           <div className="mt-5">
             <h3 className="text-[24px] font-bold text-white">{name}</h3>
             <p className="text-secondary mt-2 text-[14px]">{description}</p>
@@ -64,15 +66,15 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
               </p>
             ))}
           </div>
-          {demo && (
+          {projectLink && (
             <a
-              href={demo.url}
+              href={projectLink.label === "In Development" ? sourceCodeLink : projectLink.url}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${name} (${demo.label})`}
+              aria-label={`${name} (${projectLink.label})`}
               className="mt-4 inline-flex min-h-9 items-center rounded-full border border-secondary/50 px-3 text-sm font-semibold text-white hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              {demo.label}
+              {projectLink.label}
             </a>
           )}
         </div>
