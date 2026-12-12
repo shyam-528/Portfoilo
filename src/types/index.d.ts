@@ -18,7 +18,12 @@ export type TProject = {
     color: string;
   }[];
   image: string;
+  imageFit?: "contain";
   sourceCodeLink: string;
+  demo?: {
+    url: string;
+    label: "Live" | "Preview";
+  };
 } & Required<Pick<TCommonProps, "name">>;
 
 export type TTechnology = Required<Omit<TCommonProps, "title">>;

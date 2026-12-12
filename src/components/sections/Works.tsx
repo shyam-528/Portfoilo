@@ -15,7 +15,9 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
   description,
   tags,
   image,
+  imageFit,
   sourceCodeLink,
+  demo,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -32,7 +34,11 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
               src={image}
               alt={name}
               loading="lazy"
-              className="h-full w-full rounded-2xl object-cover"
+              className={`h-full w-full rounded-2xl ${
+                imageFit === "contain"
+                  ? "bg-primary p-14 object-contain"
+                  : "object-cover"
+              }`}
             />
             <div className="card-img_hover absolute inset-0 m-3 flex justify-end">
               <div
@@ -58,6 +64,17 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
               </p>
             ))}
           </div>
+          {demo && (
+            <a
+              href={demo.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${name} (${demo.label})`}
+              className="mt-4 inline-flex min-h-9 items-center rounded-full border border-secondary/50 px-3 text-sm font-semibold text-white hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {demo.label}
+            </a>
+          )}
         </div>
       </Tilt>
     </motion.div>

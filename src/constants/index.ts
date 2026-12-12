@@ -30,6 +30,7 @@ import {
   jarvis,
   weather,
   finance,
+  dailyExpenseTracker,
   todo,
   learnings,
 } from "../assets";
@@ -195,6 +196,7 @@ const projects: TProject[] = [
     ],
     image: aiChatbot,
     sourceCodeLink: "https://github.com/shyam-528/AI-Powered-Chatbot",
+    demo: { url: "https://shyam-ai-chatbot.vercel.app/", label: "Live" },
   },
   {
     name: "JARVIS",
@@ -237,6 +239,21 @@ const projects: TProject[] = [
     ],
     image: weather,
     sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
+    demo: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live" },
+  },
+  {
+    name: "Daily Expense Tracker",
+    description:
+      "Track daily expenses, organize spending by category, and review trends. This preview shows the frontend.",
+    tags: [
+      { name: "react", color: "blue-text-gradient" },
+      { name: "express", color: "green-text-gradient" },
+      { name: "sqlite", color: "pink-text-gradient" },
+    ],
+    image: dailyExpenseTracker,
+    imageFit: "contain",
+    sourceCodeLink: "https://github.com/shyam-528/Daily-Expense-Tracker",
+    demo: { url: "https://shyam-daily-expense-tracker.vercel.app/", label: "Preview" },
   },
   {
     name: "Personal Finance Tracker",

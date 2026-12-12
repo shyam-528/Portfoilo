@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/Portfoilo/" : "/",
+  base: command === "build" && !process.env.VERCEL ? "/Portfoilo/" : "/",
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 1000,

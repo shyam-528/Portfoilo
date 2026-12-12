@@ -27,6 +27,7 @@ import aiChatbot from "./projects/ai-chatbot.svg";
 import jarvis from "./projects/jarvis.svg";
 import weather from "./projects/weather.svg";
 import finance from "./projects/finance.svg";
+import dailyExpenseTracker from "./projects/daily-expense-tracker.svg";
 import todo from "./projects/todo.svg";
 import learnings from "./projects/learnings.svg";
 
@@ -58,6 +59,7 @@ export {
   jarvis,
   weather,
   finance,
+  dailyExpenseTracker,
   todo,
   learnings,
 };
