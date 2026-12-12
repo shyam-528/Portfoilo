@@ -218,6 +218,7 @@ const projects: TProject[] = [
     ],
     image: jarvis,
     sourceCodeLink: "https://github.com/shyam-528/JARVIS",
+    demo: { url: "https://jarvis-beta-woad.vercel.app/", label: "Live" },
   },
   {
     name: "Weather Dashboard",
