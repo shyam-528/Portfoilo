@@ -18,7 +18,21 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
   imageFit,
   sourceCodeLink,
   projectLink,
+  embedWidgetUrl,
 }) => {
+  const links: { label: string; url: string }[] = [];
+
+  if (projectLink) {
+    links.push({
+      label: projectLink.label,
+      url: projectLink.label === "In Development" ? sourceCodeLink : projectLink.url,
+    });
+  }
+
+  if (embedWidgetUrl) {
+    links.push({ label: "Embed Widget", url: embedWidgetUrl });
+  }
+
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
       <Tilt
@@ -66,16 +80,21 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
               </p>
             ))}
           </div>
-          {projectLink && (
-            <a
-              href={projectLink.label === "In Development" ? sourceCodeLink : projectLink.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${name} (${projectLink.label})`}
-              className="mt-4 inline-flex min-h-9 items-center rounded-full border border-secondary/50 px-3 text-sm font-semibold text-white hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {projectLink.label}
-            </a>
+          {links.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {links.map(({ label, url }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${name} (${label})`}
+                  className="inline-flex min-h-9 items-center rounded-full border border-secondary/50 px-3 text-sm font-semibold text-white hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
           )}
         </div>
       </Tilt>

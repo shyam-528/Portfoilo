@@ -20,6 +20,7 @@ export type TProject = {
   image?: string;
   imageFit?: "contain";
   sourceCodeLink: string;
+  embedWidgetUrl?: string;
   projectLink?: {
     label: "Live" | "Preview";
     url: string;

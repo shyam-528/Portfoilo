@@ -241,6 +241,7 @@ const projects: TProject[] = [
     image: weather,
     sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
     projectLink: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live" },
+    embedWidgetUrl: "https://shyam-weather-dashboard.vercel.app/embed?city=Chennai",
   },
   {
     name: "Daily Expense Tracker",
