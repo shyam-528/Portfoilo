@@ -22,16 +22,23 @@ const App = () => {
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <div className="bg-primary relative z-0">
-        <div className="bg-hero-pattern bg-cover bg-center bg-no-repeat">
-          <Navbar />
-          <Hero />
+      <div className="bg-primary relative isolate">
+        <StarsCanvas />
+        <Navbar />
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="bg-hero-pattern pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+          />
+          <div className="relative z-10">
+            <Hero />
+          </div>
         </div>
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <div className="relative z-0">
+        <div className="relative z-10">
+          <About />
+          <Experience />
+          <Tech />
+          <Works />
           <Contact />
           <footer className="relative z-10 border-t border-white/10 py-8 text-center">
             <p className="text-secondary text-sm">
@@ -63,7 +70,6 @@ const App = () => {
               </a>
             </div>
           </footer>
-          <StarsCanvas />
         </div>
       </div>
     </BrowserRouter>
