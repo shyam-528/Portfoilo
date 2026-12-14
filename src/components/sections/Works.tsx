@@ -47,7 +47,7 @@ const ProjectCard = ({ project, index, featured, reduceMotion }: ProjectCardProp
                 <img
                   src={image}
                   alt={imageAlt ?? ""}
-                  loading="lazy"
+                  loading={featured ? "eager" : "lazy"}
                   decoding="async"
                   className="block h-full w-full object-contain"
                 />
