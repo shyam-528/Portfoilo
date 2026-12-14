@@ -1,12 +1,14 @@
-import React, { useState, useRef } from "react";
+import React, { lazy, Suspense, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
-import { EarthCanvas } from "../canvas";
+import SceneBoundary from "../canvas/SceneBoundary";
 import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
+
+const EarthCanvas = lazy(() => import("../canvas/Earth"));
 
 const INITIAL_STATE = Object.fromEntries(
   Object.keys(config.contact.form).map((input) => [input, ""])
@@ -159,7 +161,13 @@ const Contact = () => {
         className="h-[350px] md:h-[550px] xl:h-auto xl:flex-1"
       >
         <div ref={earthRef} className="h-full w-full">
-          {earthInView && <EarthCanvas />}
+          {earthInView && (
+            <SceneBoundary>
+              <Suspense fallback={null}>
+                <EarthCanvas />
+              </Suspense>
+            </SceneBoundary>
+          )}
         </div>
       </motion.div>
     </div>

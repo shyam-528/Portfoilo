@@ -18,11 +18,12 @@ export type TProject = {
     color: string;
   }[];
   image?: string;
-  imageFit?: "contain";
+  imageAlt?: string;
+  imageCaption?: string;
   sourceCodeLink: string;
   embedWidgetUrl?: string;
   projectLink?: {
-    label: "Live" | "Preview";
+    label: "Live" | "Live Demo" | "Preview";
     url: string;
   } | {
     label: "In Development";

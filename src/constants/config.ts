@@ -45,10 +45,7 @@ export const config: TConfig = {
   },
   hero: {
     name: "Shyam S",
-    p: [
-      "I build AI-powered applications",
-      "and full-stack web experiences",
-    ],
+    p: ["I build full-stack apps and AI tools with React and Python."],
   },
   contact: {
     p: "Get in touch",
@@ -83,9 +80,7 @@ export const config: TConfig = {
     works: {
       p: "My work",
       h2: "Projects.",
-      content: `A selection of things I've built while learning and experimenting
-      with AI, backend development and the web. Every project links to its
-      source code on GitHub.`,
+      content: "Try the live demos, browse the source code, and see what I'm building next.",
     },
   },
 };

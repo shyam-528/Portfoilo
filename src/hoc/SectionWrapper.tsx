@@ -17,7 +17,7 @@ const SectionWrapper = (
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: "some" }}
-        className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}
+        className={`${styles.padding} relative z-0 mx-auto max-w-7xl scroll-mt-20`}
         id={idName}
       >
         <span className="hash-span">&nbsp;</span>

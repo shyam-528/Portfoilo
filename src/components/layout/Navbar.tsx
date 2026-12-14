@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { styles } from "../../constants/styles";
@@ -10,6 +10,7 @@ const Navbar = () => {
   const [active, setActive] = useState<string | null>();
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,11 +26,10 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
 
     const navbarHighlighter = () => {
-      const sections = document.querySelectorAll("section[id]");
+      const sections = document.querySelectorAll<HTMLElement>("section[id]");
 
       sections.forEach((current) => {
         const sectionId = current.getAttribute("id");
-        // @ts-ignore
         const sectionHeight = current.offsetHeight;
         const sectionTop =
           current.getBoundingClientRect().top - sectionHeight * 0.2;
@@ -50,6 +50,7 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`${
         styles.paddingX
       } fixed top-0 z-20 flex w-full items-center py-5 ${
@@ -64,7 +65,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="h-9 w-9 object-contain" />
+          <img src={logo} alt="" className="h-9 w-9 object-contain" />
           <p className="flex cursor-pointer text-[18px] font-bold text-white ">
             {config.html.fullName}
           </p>
@@ -83,15 +84,29 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="flex flex-1 items-center justify-end sm:hidden">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="h-[28px] w-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
+        <div
+          className="flex flex-1 items-center justify-end sm:hidden"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && toggle) {
+              setToggle(false);
+              menuButton.current?.focus();
+            }
+          }}
+        >
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label={toggle ? "Close navigation" : "Open navigation"}
+            aria-expanded={toggle}
+            aria-controls="mobile-navigation"
+            className="grid h-11 w-11 place-items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            onClick={() => setToggle((open) => !open)}
+          >
+            <img src={toggle ? close : menu} alt="" className="h-7 w-7 object-contain" />
+          </button>
 
           <div
+            id="mobile-navigation"
             className={`${
               !toggle ? "hidden" : "flex"
             } black-gradient absolute right-0 top-20 z-10 mx-4 my-2 min-w-[140px] rounded-xl p-6`}
@@ -103,11 +118,10 @@ const Navbar = () => {
                   className={`font-poppins cursor-pointer text-[16px] font-medium ${
                     active === nav.id ? "text-white" : "text-secondary"
                   }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                  }}
                 >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                  <a href={`#${nav.id}`} onClick={() => setToggle(false)}>
+                    {nav.title}
+                  </a>
                 </li>
               ))}
             </ul>

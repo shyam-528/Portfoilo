@@ -11,7 +11,6 @@ export default defineConfig(({ command }) => ({
       output: {
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom", "framer-motion"],
-          three: ["three", "@react-three/fiber", "@react-three/drei", "maath"],
         },
       },
     },

@@ -1,48 +1,87 @@
-import { motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
-import { ComputersCanvas } from "../canvas";
 import { config } from "../../constants/config";
+import SceneBoundary from "../canvas/SceneBoundary";
+
+const ComputersCanvas = lazy(() => import("../canvas/Computers"));
+
+const actionFocus =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300";
 
 const Hero = () => {
+  const heroRef = useRef<HTMLElement>(null);
+  const inView = useInView(heroRef, { margin: "120px" });
+  const reduceMotion = useReducedMotion();
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const viewport = window.matchMedia("(min-width: 768px)");
+    const update = () => setDesktop(viewport.matches);
+    update();
+    viewport.addEventListener("change", update);
+    return () => viewport.removeEventListener("change", update);
+  }, []);
+
   return (
-    <section className={`relative mx-auto h-screen w-full`}>
+    <section ref={heroRef} className="relative mx-auto min-h-[60svh] w-full md:h-screen">
+      {inView && desktop && !reduceMotion && (
+        <div aria-hidden="true" className="absolute inset-0">
+          <SceneBoundary>
+            <Suspense fallback={null}>
+              <ComputersCanvas />
+            </Suspense>
+          </SceneBoundary>
+        </div>
+      )}
+
       <div
-        className={`absolute inset-0 top-[120px] mx-auto max-w-7xl ${styles.paddingX} flex flex-row items-start gap-5`}
+        className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl items-start gap-3 pb-16 pt-28 sm:gap-5 md:pt-32 ${styles.paddingX}`}
       >
-        <div className="mt-5 flex flex-col items-center justify-center">
-          <div className="bg-accent h-5 w-5 rounded-full" />
-          <div className="violet-gradient h-40 w-1 sm:h-80" />
+        <div aria-hidden="true" className="mt-3 flex shrink-0 flex-col items-center sm:mt-5">
+          <div className="bg-accent h-3 w-3 rounded-full sm:h-5 sm:w-5" />
+          <div className="violet-gradient h-32 w-0.5 sm:h-72 sm:w-1" />
         </div>
 
-        <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className="text-accent">{config.hero.name}</span>
+        <div className="min-w-0">
+          <h1 className={styles.heroHeadText}>
+            Hi, I’m <span className="text-accent whitespace-nowrap">{config.hero.name}</span>
           </h1>
-          <p className={`${styles.heroSubText} text-white-100 mt-2`}>
-            {config.hero.p[0]} <br className="hidden sm:block" />
-            {config.hero.p[1]}
+          <p className={`${styles.heroSubText} mt-3 max-w-[28rem] sm:max-w-2xl lg:max-w-3xl`}>
+            {config.hero.p.join(" ")}
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className={`pointer-events-auto inline-flex min-h-[44px] items-center rounded-xl bg-violet-700 px-5 text-sm font-semibold text-white transition hover:bg-violet-600 ${actionFocus}`}
+            >
+              View Projects
+            </a>
+            <a
+              href="https://github.com/shyam-528"
+              target="_blank"
+              rel="noreferrer"
+              className={`bg-primary/60 pointer-events-auto inline-flex min-h-[44px] items-center rounded-xl border border-white/25 px-5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10 ${actionFocus}`}
+            >
+              GitHub
+            </a>
+          </div>
         </div>
       </div>
 
-      <ComputersCanvas />
-
-      <div className="xs:bottom-10 absolute bottom-32 flex w-full items-center justify-center">
-        <a href="#about">
-          <div className="border-secondary flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-4 p-2">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="bg-secondary mb-1 h-3 w-3 rounded-full"
-            />
-          </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 hidden justify-center md:flex">
+        <a
+          href="#about"
+          aria-label="Scroll to About"
+          className={`border-secondary pointer-events-auto flex h-16 w-9 items-start justify-center rounded-3xl border-4 p-2 ${actionFocus}`}
+        >
+          <motion.span
+            aria-hidden="true"
+            animate={reduceMotion ? undefined : { y: [0, 24, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop" }}
+            className="bg-secondary h-3 w-3 shrink-0 rounded-full"
+          />
         </a>
       </div>
     </section>

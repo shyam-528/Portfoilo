@@ -26,14 +26,16 @@ import {
   mongodb,
   linux,
   flask,
-  aiChatbot,
-  jarvis,
-  weather,
   finance,
-  dailyExpenseTracker,
   todo,
   learnings,
 } from "../assets";
+import aiChatbotScreenshot from "../assets/project-screenshots/ai-powered-chatbot.webp";
+import jarvisScreenshot from "../assets/project-screenshots/jarvis.webp";
+import weatherScreenshot from "../assets/project-screenshots/weather-dashboard.webp";
+import expensesScreenshot from "../assets/project-screenshots/daily-expense-tracker.webp";
+import bladeBookScreenshot from "../assets/project-screenshots/bladebook.webp";
+import admitIqScreenshot from "../assets/project-screenshots/admitiq.webp";
 
 export const navLinks: TNavLink[] = [
   {
@@ -177,6 +179,30 @@ const experiences: TExperience[] = [
 
 const projects: TProject[] = [
   {
+    name: "Weather Dashboard",
+    description:
+      "Pick a city and click Copy Embed Code to add current weather and a five-day forecast to your own site. The widget uses the same live data as the dashboard.",
+    tags: [
+      {
+        name: "typescript",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "restapi",
+        color: "green-text-gradient",
+      },
+      {
+        name: "geolocation",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: weatherScreenshot,
+    imageAlt: "Live Chennai conditions and five forecast cards in the Weather Dashboard",
+    sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
+    projectLink: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live Demo" },
+    embedWidgetUrl: "https://shyam-weather-dashboard.vercel.app/embed?city=Chennai",
+  },
+  {
     name: "AI-Powered Chatbot",
     description:
       "End-to-end AI chatbot with session memory, a responsive chat UI, REST API and Docker deployment.",
@@ -194,7 +220,9 @@ const projects: TProject[] = [
         color: "pink-text-gradient",
       },
     ],
-    image: aiChatbot,
+    image: aiChatbotScreenshot,
+    imageAlt: "AI-Powered Chatbot displaying a sample response in its web interface",
+    imageCaption: "Local demo with a sample reply",
     sourceCodeLink: "https://github.com/shyam-528/AI-Powered-Chatbot",
     projectLink: { url: "https://shyam-ai-chatbot.vercel.app/", label: "Live" },
   },
@@ -216,32 +244,11 @@ const projects: TProject[] = [
         color: "pink-text-gradient",
       },
     ],
-    image: jarvis,
+    image: jarvisScreenshot,
+    imageAlt: "JARVIS web chat showing a sample conversation",
+    imageCaption: "Local web chat with sample replies",
     sourceCodeLink: "https://github.com/shyam-528/JARVIS",
     projectLink: { url: "https://jarvis-beta-woad.vercel.app/", label: "Live" },
-  },
-  {
-    name: "Weather Dashboard",
-    description:
-      "Interactive weather dashboard with live weather data, multi-day forecasts, city search, geolocation and dynamic icons.",
-    tags: [
-      {
-        name: "typescript",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "geolocation",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: weather,
-    sourceCodeLink: "https://github.com/shyam-528/weather-dashboard-",
-    projectLink: { url: "https://shyam-weather-dashboard.vercel.app/", label: "Live" },
-    embedWidgetUrl: "https://shyam-weather-dashboard.vercel.app/embed?city=Chennai",
   },
   {
     name: "Daily Expense Tracker",
@@ -252,8 +259,9 @@ const projects: TProject[] = [
       { name: "express", color: "green-text-gradient" },
       { name: "sqlite", color: "pink-text-gradient" },
     ],
-    image: dailyExpenseTracker,
-    imageFit: "contain",
+    image: expensesScreenshot,
+    imageAlt: "Daily Expense Tracker showing monthly charts and sample expenses",
+    imageCaption: "Local dashboard with sample expenses",
     sourceCodeLink: "https://github.com/shyam-528/Daily-Expense-Tracker",
     projectLink: { url: "https://shyam-daily-expense-tracker.vercel.app/", label: "Preview" },
   },
@@ -329,6 +337,8 @@ const projects: TProject[] = [
       { name: "typescript", color: "green-text-gradient" },
       { name: "supabase", color: "pink-text-gradient" },
     ],
+    image: bladeBookScreenshot,
+    imageAlt: "BladeBook storefront with booking and walk-in options",
     sourceCodeLink: "https://github.com/shyam-528/BladeBook",
     projectLink: { label: "In Development" },
   },
@@ -341,6 +351,9 @@ const projects: TProject[] = [
       { name: "postgresql", color: "green-text-gradient" },
       { name: "nextjs", color: "pink-text-gradient" },
     ],
+    image: admitIqScreenshot,
+    imageAlt: "Earlier AdmitIQ prototype with college matching results",
+    imageCaption: "Earlier prototype with fictional admissions data",
     sourceCodeLink: "https://github.com/shyam-528/AdmitIQ1",
     projectLink: { label: "In Development" },
   },
